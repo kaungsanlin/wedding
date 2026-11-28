@@ -370,25 +370,27 @@
                         <span class="font-script text-4xl text-rose">and</span>
                     </div>
 
-                    <!-- Bride Block -->
+                                     <!-- Bride Block -->
                     <div class="bg-cream/65 rounded-2xl p-4 sm:p-5 border border-gold/25">
-                        <p id="disp-groom-parents" class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <p id="disp-bride-parents" class="text-xs sm:text-sm text-gray-600 leading-relaxed">
                             ပဲခူးမြို့နေ ဦးဝင်းရွှေဦး + ဒေါ်တင်ဇာနွေး တို့၏ သမီး
                         </p>
-                        <h2 id="disp-groom-name" class="font-sansMm text-2xl sm:text-3xl font-bold gold-gradient-text mt-3 py-1">
+                        <h2 id="disp-bride-name" class="font-sansMm text-2xl sm:text-3xl font-bold gold-gradient-text mt-3 py-1">
                             မမှူးသိမ့်သိမ့်ခင်
                         </h2>
-                        <p id="disp-groom-edu" class="text-xs text-rose-dark font-medium">B.Sc (Maths)</p>
+                        <p id="disp-bride-edu" class="text-xs text-rose-dark font-medium">B.Sc (Maths)</p>
                     </div>
+                </div>
 
                 <!-- Invitation Message -->
                 <p class="font-serifMm text-sm sm:text-base text-gray-700 leading-loose max-w-md mx-auto mt-6">
                     တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
                 </p>
-               <p id="guest-greeting" class="font-serifMm text-sm sm:text-base text-crimson font-semibold mt-4 hidden">
-    <span id="guest-name-display"></span> အား ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်
-                   </p>
-            </div>
+                <p id="guest-greeting" class="font-serifMm text-sm sm:text-base text-crimson font-semibold mt-4 hidden">
+                    <span id="guest-name-display"></span> အား ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်
+                </p>
+
+ </div>
         </section>
 
         <!-- COUNTDOWN TIMER SECTION -->
@@ -907,23 +909,25 @@
     initParticles();
 };
         
-        function applyGuestNameFromURL() {
-    const params = new URLSearchParams(window.location.search);
-    const guestName = params.get('to');
+                function applyGuestNameFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const guestName = params.get('to');
 
-    if (guestName && guestName.trim() !== "") {
-        const cleanName = guestName.trim();
-        const greetingEl = document.getElementById('guest-greeting');
-        const nameEl = document.getElementById('guest-name-display');
+            if (guestName && guestName.trim() !== "") {
+                const cleanName = guestName.trim();
+                const greetingEl = document.getElementById('guest-greeting');
+                const nameEl = document.getElementById('guest-name-display');
 
-        if (greetingEl && nameEl) {
-            nameEl.textContent = cleanName;
-            greetingEl.classList.remove('hidden');
+                if (greetingEl && nameEl) {
+                    nameEl.textContent = cleanName;
+                    greetingEl.classList.remove('hidden');
+                    greetingEl.style.display = 'block';
+                }
+
+                document.title = `${cleanName} အတွက် မင်္ဂလာဖိတ်စာ`;
+            }
         }
 
-        document.title = `${cleanName} အတွက် မင်္ဂလာဖိတ်စာ`;
-    }
-}
 
     </script>
 </body>
