@@ -383,9 +383,10 @@
                 </div>
 
                 <!-- Invitation Message -->
-                <p class="font-serifMm text-sm sm:text-base text-gray-700 leading-loose max-w-md mx-auto mt-6">
-                    တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
-                </p>
+                <p id="invitation-message" class="font-serifMm text-sm sm:text-base text-gray-700 leading-loose max-w-md mx-auto mt-6">
+    တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
+</p>
+
                 <p id="guest-greeting" class="font-serifMm text-sm sm:text-base text-crimson font-semibold mt-4 hidden">
                     <span id="guest-name-display"></span> အား ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်
                 </p>
@@ -910,23 +911,20 @@
 };
         
                 function applyGuestNameFromURL() {
-            const params = new URLSearchParams(window.location.search);
-            const guestName = params.get('to');
+    const params = new URLSearchParams(window.location.search);
+    const guestName = params.get('to');
 
-            if (guestName && guestName.trim() !== "") {
-                const cleanName = guestName.trim();
-                const greetingEl = document.getElementById('guest-greeting');
-                const nameEl = document.getElementById('guest-name-display');
+    if (guestName && guestName.trim() !== "") {
+        const cleanName = guestName.trim();
+        const msgEl = document.getElementById('invitation-message');
 
-                if (greetingEl && nameEl) {
-                    nameEl.textContent = cleanName;
-                    greetingEl.classList.remove('hidden');
-                    greetingEl.style.display = 'block';
-                }
-
-                document.title = `${cleanName} အတွက် မင်္ဂလာဖိတ်စာ`;
-            }
+        if (msgEl) {
+            msgEl.innerHTML = `တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် <span class="text-crimson font-semibold">${cleanName}</span> အား ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်`;
         }
+
+        document.title = `${cleanName} အတွက် မင်္ဂလာဖိတ်စာ`;
+    }
+}
 
 
     </script>
