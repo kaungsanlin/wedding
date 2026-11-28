@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မင်္ဂလာဖိတ်စာ - မောင်ကောင်းစံလင်း နှင့် မမှူးသိမ့်သိမ့်ခင်</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Myanmar (Noto Serif Myanmar, Noto Sans Myanmar & Padauk) and English Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FFFDF9',
+                        cream: '#F9F3EB',
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA8220',
+                        },
+                        rose: {
+                            light: '#F7E7E7',
+                            DEFAULT: '#C88A8A',
+                            dark: '#9E5E5E',
+                        },
+                        crimson: '#8B1E24',
+                        charcoal: '#2D2926'
+                    },
+                    fontFamily: {
+                        serifMm: ['"Noto Serif Myanmar"', '"Padauk"', 'serif'],
+                        sansMm: ['"Padauk"', '"Noto Sans Myanmar"', 'sans-serif'],
+                        script: ['"Great Vibes"', 'cursive']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F3EB;
+            color: #2D2926;
+            font-family: 'Padauk', 'Noto Sans Myanmar', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle floral luxury background pattern */
+        .bg-luxury-pattern {
+            background-color: #FFFDF9;
+            background-image: radial-gradient(#D4AF37 0.65px, transparent 0.65px), radial-gradient(#C88A8A 0.65px, #FFFDF9 0.65px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Gold Foil Text Effect */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #AA8220 0%, #D4AF37 45%, #E8C86B 65%, #AA8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        /* Luxury Gold Border Card */
+        .luxury-card {
+            background: rgba(255, 253, 249, 0.97);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 15px 35px -10px rgba(170, 130, 32, 0.15), 0 5px 15px -5px rgba(200, 138, 138, 0.12);
+            position: relative;
+        }
+
+        /* Inner decorative double frame */
+        .inner-frame {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            pointer-events: none;
+        }
+
+        /* 3D Envelope Styling */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 310px;
+            height: 215px;
+            background: linear-gradient(145deg, #FFFDF9, #F2E6D8);
+            border-radius: 14px;
+            box-shadow: 0 25px 50px -12px rgba(92, 64, 24, 0.35), 0 0 0 2px #D4AF37;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 400px;
+                height: 270px;
+            }
+        }
+
+        .envelope:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        /* Envelope Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #F5E9D6 0%, #E8D3B5 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 56%);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 30;
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+        }
+
+        /* Envelope Bottom & Side Pockets */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #FFFDF9 0%, #F4E8D8 100%);
+            clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+            z-index: 20;
+            border-radius: 14px;
+        }
+
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #EFE0CA 0%, #FAF3E8 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            z-index: 25;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        /* Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #B82932, #7A141A 75%, #520B0F 100%);
+            box-shadow: 0 8px 20px rgba(122, 20, 26, 0.45), inset 0 0 0 3px rgba(212, 175, 55, 0.65), inset 0 2px 6px rgba(255,255,255,0.3);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        /* Envelope Open State */
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.3);
+            pointer-events: none;
+        }
+
+        .envelope-letter-preview {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 10%;
+            height: 80%;
+            background: #FFFDF9;
+            border: 1px solid #D4AF37;
+            border-radius: 8px;
+            z-index: 10;
+            transition: transform 0.8s ease 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .envelope.opened .envelope-letter-preview {
+            transform: translateY(-75px);
+        }
+
+        /* Floating Petals/Sparkles Canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F3EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 999px;
+        }
+           
+         
+        /* Smooth Fade-in Reveal */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-luxury-pattern min-h-screen selection:bg-gold/30 selection:text-charcoal">
+
+    <!-- Floating Sparkles & Rose Petals Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- =====================================================================
+         1. INTERACTIVE WAX-SEALED ENVELOPE COVER OVERLAY
+         ===================================================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF2E8] via-[#F7E7E7]/60 to-[#F3E5D8] p-4 transition-opacity duration-700">
+        <!-- Decorative Top Header -->
+        <div class="text-center mb-8 animate-float">
+            <p class="font-script text-3xl sm:text-4xl text-gold-dark mb-1">Save The Date</p>
+            <h2 class="font-serifMm text-base sm:text-lg text-charcoal/85 tracking-wide">မင်္ဂလာဖိတ်စာလွှာ</h2>
+        </div>
+
+        <!-- 3D Interactive Envelope -->
+        <div class="envelope-wrapper">
+            <div id="envelope-box" class="envelope" onclick="openInvitation()" role="button" tabindex="0" aria-label="ဖိတ်စာဖွင့်ရန်">
+                <!-- Inner Card Preview -->
+                <div class="envelope-letter-preview shadow-sm">
+                    <p class="font-script text-xl text-gold-dark">Wedding Invitation</p>
+                    <p id="env-couple-names" class="font-serifMm text-xs sm:text-sm font-bold text-charcoal mt-1">
+                        မောင်ကောင်းစံလင်း & မမှူးသိမ့်သိမ့်ခင်
+                    </p>
+                    <p id="env-date-short" class="text-[11px] text-rose-dark mt-1">၁၄ . ၀၂ . ၂၀၂၇</p>
+                </div>
+
+                <!-- Envelope Folds -->
+                <div class="envelope-pocket"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-flap"></div>
+
+                <!-- Crimson & Gold Wax Seal -->
+                <div class="wax-seal group">
+                    <span class="font-script text-2xl text-gold-light leading-none">K&M</span>
+                    <span class="text-[9px] text-gold-light/90 tracking-widest uppercase mt-0.5">Open</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tap Instruction Prompt -->
+        <button onclick="openInvitation()" class="mt-10 px-6 py-2.5 rounded-full bg-white/85 backdrop-blur-sm border border-gold/60 text-gold-dark font-serifMm text-sm shadow-md hover:bg-gold hover:text-white transition-all duration-300 flex items-center gap-2 animate-pulse-slow">
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>ဖိတ်စာဖွင့်ရန်</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         FLOATING TOP-RIGHT MUSIC TOGGLE BUTTON
+         ===================================================================== -->
+    <div id="floating-controls" class="fixed top-5 right-5 z-40 opacity-0 pointer-events-none transition-opacity duration-700">
+        <button id="music-toggle-btn" onclick="toggleMusic()" title="နောက်ခံတေးဂီတ အဖွင့်/အပိတ်" class="w-12 h-12 rounded-full bg-white/95 backdrop-blur-md border border-gold shadow-lg flex items-center justify-center text-gold-dark hover:bg-gold hover:text-white transition-all duration-300 relative">
+            <i id="music-icon" class="fa-solid fa-volume-high text-lg"></i>
+            <span id="music-ring" class="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-40"></span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN DIGITAL WEDDING INVITATION CONTENT
+         ===================================================================== -->
+    <main id="main-invitation" class="max-w-2xl mx-auto px-4 py-8 sm:py-12 opacity-0 transition-opacity duration-1000">
+        
+        <!-- HERO / COVER INVITATION CARD -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-10 text-center mb-8 overflow-hidden reveal-section">
+            <!-- Decorative Inner Frame -->
+            <div class="inner-frame absolute inset-3 sm:inset-4 rounded-2xl"></div>
+
+            <!-- Corner Floral Ornaments (Inline SVG) -->
+            <svg class="w-16 h-16 text-gold/60 absolute top-3 left-3" viewBox="0 0 100 100" fill="none">
+                <path d="M10 90 C10 40, 40 10, 90 10" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="28" cy="28" r="4" fill="#C88A8A" opacity="0.6"/>
+                <circle cx="45" cy="18" r="2.5" fill="currentColor"/>
+                <circle cx="18" cy="45" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-16 h-16 text-gold/60 absolute top-3 right-3 transform scale-x-[-1]" viewBox="0 0 100 100" fill="none">
+                <path d="M10 90 C10 40, 40 10, 90 10" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="28" cy="28" r="4" fill="#C88A8A" opacity="0.6"/>
+                <circle cx="45" cy="18" r="2.5" fill="currentColor"/>
+                <circle cx="18" cy="45" r="2.5" fill="currentColor"/>
+            </svg>
+
+            <!-- Top Blessing Header & Decorative Monogram Crest -->
+            <div class="relative z-10 pt-2">
+                <div class="inline-flex flex-col items-center justify-center w-20 h-20 rounded-full bg-gradient-to-b from-rose-light/80 to-cream border-2 border-gold/60 shadow-inner mb-4 animate-float">
+                    <span class="font-script text-2xl text-crimson leading-none">K & M</span>
+                    <svg class="w-6 h-4 text-gold-dark mt-0.5" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="24" cy="18" r="9"/>
+                        <circle cx="40" cy="18" r="9" stroke="#C88A8A"/>
+                    </svg>
+                </div>
+
+                <p class="font-script text-3xl sm:text-4xl text-gold-dark mb-1">Wedding Invitation</p>
+                <h1 id="disp-header-title" class="font-serifMm text-lg sm:text-xl font-bold text-crimson tracking-wide leading-relaxed">
+                    မင်္ဂလာဦးဆွမ်းကျွေး နှင့် မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ
+                </h1>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-3 my-5">
+                    <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-gold"></span>
+                    <i class="fa-solid fa-diamond text-[10px] text-gold"></i>
+                    <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-gold"></span>
+                </div>
+
+                <!-- Parents & Couple Names -->
+                <div class="space-y-5 my-6">
+                    <!-- Groom Block -->
+                    <div class="bg-cream/65 rounded-2xl p-4 sm:p-5 border border-gold/25">
+                        <p id="disp-groom-parents" class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            ပဲခူးမြို့နေ ဦးအောင်တင် + ဒေါ်လှယဉ် တို့၏ သားထွေး
+                        </p>
+                        <h2 id="disp-groom-name" class="font-sansMm text-2xl sm:text-3xl font-bold gold-gradient-text mt-3 py-1">
+                            မောင်ကောင်းစံလင်း
+                        </h2>
+                        <p id="disp-groom-edu" class="text-xs text-rose-dark font-medium">B.E (Civil)</p>
+                    </div>
+
+                    <!-- Ampersand / Knot Ornament -->
+                    <div class="flex items-center justify-center">
+                        <span class="font-script text-4xl text-rose">and</span>
+                    </div>
+
+                    <!-- Bride Block -->
+                    <div class="bg-cream/65 rounded-2xl p-4 sm:p-5 border border-gold/25">
+                        <p id="disp-groom-parents" class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                            ပဲခူးမြို့နေ ဦးဝင်းရွှေဦး + ဒေါ်နွေးနွေး တို့၏ သမီးဦး
+                        </p>
+                        <h2 id="disp-groom-name" class="font-sansMm text-2xl sm:text-3xl font-bold gold-gradient-text mt-3 py-1">
+                            မမှူးသိမ့်သိမ့်ခင်
+                        </h2>
+                        <p id="disp-groom-edu" class="text-xs text-rose-dark font-medium">B.E (Civil)</p>
+                    </div>
+
+                <!-- Invitation Message -->
+                <p class="font-serifMm text-sm sm:text-base text-gray-700 leading-loose max-w-md mx-auto mt-6">
+                    တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
+                </p>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN TIMER SECTION -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-8 text-center mb-8 reveal-section">
+            <h3 class="font-serifMm text-base sm:text-lg font-bold text-charcoal mb-1">မင်္ဂလာပွဲကျင်းပရန် လိုသေးသည့်အချိန်</h3>
+            <p class="font-script text-2xl text-gold-dark mb-5">Counting Down to Our Special Day</p>
+
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+                <div class="bg-gradient-to-b from-white to-cream border border-gold/40 rounded-2xl p-3 shadow-sm">
+                    <span id="cd-days" class="block font-serifMm text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                    <span class="text-xs text-gray-600 mt-1 block">ရက်</span>
+                </div>
+                <div class="bg-gradient-to-b from-white to-cream border border-gold/40 rounded-2xl p-3 shadow-sm">
+                    <span id="cd-hours" class="block font-serifMm text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                    <span class="text-xs text-gray-600 mt-1 block">နာရီ</span>
+                </div>
+                <div class="bg-gradient-to-b from-white to-cream border border-gold/40 rounded-2xl p-3 shadow-sm">
+                    <span id="cd-minutes" class="block font-serifMm text-2xl sm:text-3xl font-bold text-crimson">00</span>
+                    <span class="text-xs text-gray-600 mt-1 block">မိနစ်</span>
+                </div>
+                <div class="bg-gradient-to-b from-white to-cream border border-gold/40 rounded-2xl p-3 shadow-sm">
+                    <span id="cd-seconds" class="block font-serifMm text-2xl sm:text-3xl font-bold text-gold-dark">00</span>
+                    <span class="text-xs text-gray-600 mt-1 block">စက္ကန့်</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT DETAILS & LOCATION SECTION -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-8 mb-8 reveal-section">
+            <div class="text-center mb-6">
+                <span class="inline-block px-3 py-1 rounded-full bg-rose-light text-rose-dark text-xs font-semibold mb-2">အခမ်းအနား အစီအစဉ်</span>
+                <h3 class="font-serifMm text-xl font-bold text-charcoal">နေ့ရက် နှင့် ကျင်းပမည့်နေရာ</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Date Card -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream/70 border border-gold/25">
+                    <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-regular fa-calendar-check text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">မင်္ဂလာနေ့ရက်</p>
+                        <p id="disp-event-date" class="font-serifMm font-bold text-base sm:text-lg text-charcoal mt-0.5">
+                            ၂၀၂၇ ခုနှစ်၊ ဖေဖော်ဝါရီလ (၁၄) ရက် (တနင်္ဂနွေနေ့)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Time Card -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream/70 border border-gold/25">
+                    <div class="w-11 h-11 rounded-xl bg-rose/15 text-rose-dark flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-regular fa-clock text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">မင်္ဂလာအချိန်</p>
+                        <p id="disp-event-time" class="font-serifMm font-bold text-base sm:text-lg text-charcoal mt-0.5">
+                            နံနက် (၉:၀၀) နာရီ မှ (၁၁:၃၀) နာရီ အထိ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Venue Card -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream/70 border border-gold/25">
+                    <div class="w-11 h-11 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500">ကျင်းပမည့်နေရာ</p>
+                        <p id="disp-venue-name" class="font-serifMm font-bold text-base sm:text-lg text-charcoal mt-0.5">
+                            Novotel Yangon Max (Yangon Ballroom)
+                        </p>
+                        <p id="disp-venue-address" class="text-xs sm:text-sm text-gray-600 mt-1">
+                            အမှတ် (၄၅၉)၊ ပြည်လမ်းမကြီး၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်မြို့။
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons: Google Maps & Add to Calendar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+                <a id="disp-map-link" href="https://maps.google.com/?q=Novotel+Yangon+Max+Pyay+Road+Yangon" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-dark to-gold text-white font-serifMm font-semibold text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Google Maps ဖြင့် လမ်းညွှန်ကြည့်ရန်</span>
+                </a>
+
+                <button onclick="downloadCalendarICS()" class="flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-white border border-gold text-gold-dark font-serifMm font-semibold text-sm shadow-sm hover:bg-cream transform hover:-translate-y-0.5 transition-all">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    <span>Calendar တွင် မှတ်သားရန်</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY / LOVE STORY MOMENTS -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-8 mb-8 reveal-section">
+            <div class="text-center mb-6">
+                <p class="font-script text-2xl text-gold-dark">Our Sweet Memories</p>
+                <h3 class="font-serifMm text-xl font-bold text-charcoal">ကျွန်တော်တို့၏ အမှတ်တရများ</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- Gallery Item 1 -->
+                <div onclick="openLightbox(0)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-gold/30 cursor-pointer bg-rose-light/40 shadow-sm">
+                    <div class="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#F9ECEC] to-[#F3E5AB]/50 group-hover:scale-105 transition-transform duration-500">
+                        <svg class="w-24 h-24 text-rose-dark/80 mb-2" viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="38" cy="30" r="10"/>
+                            <circle cx="62" cy="33" r="9"/>
+                            <path d="M22 85 C22 58, 54 58, 54 85 Z"/>
+                            <path d="M48 85 C48 60, 76 60, 76 85 Z" fill="#AA8220"/>
+                            <path d="M50 18 C47 13, 40 15, 43 21 L50 28 L57 21 C60 15, 53 13, 50 18 Z" fill="#C88A8A"/>
+                        </svg>
+                        <span class="font-script text-xl text-gold-dark">First Met</span>
+                        <span class="text-xs text-gray-600 mt-1 text-center">ပထမဆုံး စတွေ့ခဲ့သည့်နေ့</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow"><i class="fa-solid fa-expand text-xs"></i></span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div onclick="openLightbox(1)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-gold/30 cursor-pointer bg-cream shadow-sm">
+                    <div class="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#FFFDF9] to-[#EBD8C3] group-hover:scale-105 transition-transform duration-500">
+                        <svg class="w-24 h-24 text-gold-dark mb-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M50 75 C20 55, 15 30, 35 22 C45 18, 50 28, 50 28 C50 28, 55 18, 65 22 C85 30, 80 55, 50 75 Z" fill="#C88A8A" fill-opacity="0.25"/>
+                            <circle cx="50" cy="46" r="10" stroke="#AA8220" stroke-width="2.5"/>
+                            <polygon points="50,31 46,36 54,36" fill="#D4AF37" stroke="none"/>
+                        </svg>
+                        <span class="font-script text-xl text-gold-dark">The Proposal</span>
+                        <span class="text-xs text-gray-600 mt-1 text-center">လက်ထပ်ခွင့် တောင်းခံခြင်း</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow"><i class="fa-solid fa-expand text-xs"></i></span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div onclick="openLightbox(2)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-gold/30 cursor-pointer bg-cream shadow-sm">
+                    <div class="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#F4E8D8] to-[#F7E7E7] group-hover:scale-105 transition-transform duration-500">
+                        <svg class="w-24 h-24 text-crimson/80 mb-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="24" y="32" width="52" height="38" rx="6" fill="#FFFDF9"/>
+                            <circle cx="50" cy="51" r="11" stroke="#D4AF37" stroke-width="2.5"/>
+                            <circle cx="67" cy="40" r="2.5" fill="#C88A8A" stroke="none"/>
+                            <path d="M38 32 L43 24 L57 24 L62 32" stroke="#AA8220"/>
+                        </svg>
+                        <span class="font-script text-xl text-gold-dark">Pre-Wedding</span>
+                        <span class="text-xs text-gray-600 mt-1 text-center">အကြိုမင်္ဂလာ ဓာတ်ပုံများ</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow"><i class="fa-solid fa-expand text-xs"></i></span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div onclick="openLightbox(3)" class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-gold/30 cursor-pointer bg-rose-light/30 shadow-sm">
+                    <div class="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#F3E5AB]/40 to-[#F9ECEC] group-hover:scale-105 transition-transform duration-500">
+                        <svg class="w-24 h-24 text-gold-dark mb-2" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M30 70 L30 45 L50 30 L70 45 L70 70 Z" fill="#FFFDF9"/>
+                            <path d="M24 47 L50 26 L76 47" stroke="#C88A8A" stroke-width="3"/>
+                            <path d="M50 56 C47 52, 41 54, 44 59 L50 65 L56 59 C59 54, 53 52, 50 56 Z" fill="#8B1E24" stroke="none"/>
+                        </svg>
+                        <span class="font-script text-xl text-gold-dark">Forever Together</span>
+                        <span class="text-xs text-gray-600 mt-1 text-center">ထာဝရ လက်တွဲသွားမည့် ခရီး</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="w-9 h-9 rounded-full bg-white/90 text-charcoal flex items-center justify-center shadow"><i class="fa-solid fa-expand text-xs"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLEAN FOOTER -->
+        <footer class="text-center py-6 text-gray-600 text-xs sm:text-sm">
+            <p class="font-script text-2xl sm:text-3xl text-gold-dark mb-1">With Love & Gratitude</p>
+            <p class="font-serifMm leading-relaxed">ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်</p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         GALLERY LIGHTBOX MODAL
+         ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="bg-ivory border border-gold rounded-3xl max-w-md w-full p-6 text-center relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-charcoal hover:bg-gold hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="lightbox-content" class="py-6"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC (ENVELOPE, WEB AUDIO MUSIC, COUNTDOWN, GALLERY)
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. WEDDING EVENT CONFIGURATION
+           ------------------------------------------------------------------- */
+        const weddingConfig = {
+            groomName: "မောင်ကောင်းထက်စံ",
+            brideName: "မမြတ်နိုးသူ",
+            headerTitle: "မင်္ဂလာဦးဆွမ်းကျွေး နှင့် မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ",
+            countdownISO: "2027-02-14T09:00:00",
+            venueName: "Novotel Yangon Max (Yangon Ballroom)",
+            venueAddress: "အမှတ် (၄၅၉)၊ ပြည်လမ်းမကြီး၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်မြို့။"
+        };
+
+        /* -------------------------------------------------------------------
+           2. ROMANTIC PIANO MELODY SYNTHESIZER (WEB AUDIO API)
+           ------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyInterval = null;
+
+        const romanticNotes = [
+            261.63, 329.63, 392.00, 523.25, // C major
+            196.00, 246.94, 293.66, 392.00, // G major
+            220.00, 261.63, 329.63, 440.00, // A minor
+            164.81, 246.94, 329.63, 392.00, // E minor
+            174.61, 220.00, 261.63, 349.23, // F major
+            130.81, 196.00, 261.63, 329.63, // C major
+            174.61, 220.00, 261.63, 349.23, // F major
+            196.00, 246.94, 293.66, 392.00  // G major
+        ];
+        let noteIndex = 0;
+
+        function playSoftPianoNote(freq) {
+            if (!audioCtx || !isMusicPlaying) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const oscHarmonic = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                oscHarmonic.type = 'triangle';
+                oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+                const harmonicGain = audioCtx.createGain();
+                harmonicGain.gain.setValueAtTime(0.015, now);
+
+                gainNode.gain.setValueAtTime(0.0001, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+                osc.connect(gainNode);
+                oscHarmonic.connect(harmonicGain);
+                harmonicGain.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc.start(now);
+                oscHarmonic.start(now);
+                osc.stop(now + 2.3);
+                oscHarmonic.stop(now + 2.3);
+            } catch (e) {
+                console.warn("Audio playback skipped:", e);
+            }
+        }
+
+        function startRomanticMusic() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (isMusicPlaying) return;
+
+            isMusicPlaying = true;
+            updateMusicUI();
+
+            playSoftPianoNote(romanticNotes[noteIndex]);
+            noteIndex = (noteIndex + 1) % romanticNotes.length;
+
+            melodyInterval = setInterval(() => {
+                if (isMusicPlaying) {
+                    playSoftPianoNote(romanticNotes[noteIndex]);
+                    noteIndex = (noteIndex + 1) % romanticNotes.length;
+                }
+            }, 680);
+        }
+
+        function stopRomanticMusic() {
+            isMusicPlaying = false;
+            clearInterval(melodyInterval);
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopRomanticMusic();
+            } else {
+                startRomanticMusic();
+            }
+        }
+
+        function updateMusicUI() {
+            const icon = document.getElementById('music-icon');
+            const ring = document.getElementById('music-ring');
+            if (isMusicPlaying) {
+                icon.className = 'fa-solid fa-volume-high text-lg';
+                ring.classList.remove('hidden');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-lg text-gray-400';
+                ring.classList.add('hidden');
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           3. ENVELOPE OPENING TRANSITION
+           ------------------------------------------------------------------- */
+        function openInvitation() {
+            const envelope = document.getElementById('envelope-box');
+            const overlay = document.getElementById('envelope-overlay');
+            const mainInvite = document.getElementById('main-invitation');
+            const controls = document.getElementById('floating-controls');
+
+            envelope.classList.add('opened');
+            startRomanticMusic();
+
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                overlay.style.pointerEvents = 'none';
+
+                mainInvite.style.opacity = '1';
+                controls.classList.remove('opacity-0', 'pointer-events-none');
+
+                document.querySelectorAll('.reveal-section').forEach((sec, idx) => {
+                    setTimeout(() => sec.classList.add('visible'), idx * 180);
+                });
+
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 900);
+            }, 950);
+        }
+
+        /* -------------------------------------------------------------------
+           4. LIVE COUNTDOWN TIMER
+           ------------------------------------------------------------------- */
+        function updateCountdown() {
+            const targetDate = new Date(weddingConfig.countdownISO).getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (isNaN(targetDate) || diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        /* -------------------------------------------------------------------
+           5. DOWNLOAD CALENDAR (.ICS FILE)
+           ------------------------------------------------------------------- */
+        function downloadCalendarICS() {
+            const start = new Date(weddingConfig.countdownISO);
+            if (isNaN(start.getTime())) return;
+            const end = new Date(start.getTime() + 2.5 * 60 * 60 * 1000);
+
+            const formatICSDate = (date) => date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Digital Wedding Invitation//MM//EN',
+                'BEGIN:VEVENT',
+                `DTSTART:${formatICSDate(start)}`,
+                `DTEND:${formatICSDate(end)}`,
+                `SUMMARY:မင်္ဂလာဧည့်ခံပွဲ - ${weddingConfig.groomName} နှင့် ${weddingConfig.brideName}`,
+                `DESCRIPTION:${weddingConfig.headerTitle} - ${weddingConfig.venueName}`,
+                `LOCATION:${weddingConfig.venueName}, ${weddingConfig.venueAddress}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'wedding-invitation.ics');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        /* -------------------------------------------------------------------
+           6. GALLERY LIGHTBOX
+           ------------------------------------------------------------------- */
+        const galleryStories = [
+            {
+                title: "First Met - ပထမဆုံး စတွေ့ခဲ့သည့်နေ့",
+                desc: "အမှတ်မထင် စတင်တွေ့ဆုံခဲ့ရာမှ တစ်ဦးကိုတစ်ဦး နားလည်မှုတွေနဲ့ ခိုင်မြဲတဲ့ မေတ္တာတရားတွေ ပေါက်ဖွားလာခဲ့ပါတယ်။",
+                icon: "fa-heart"
+            },
+            {
+                title: "The Proposal - လက်ထပ်ခွင့် တောင်းခံခြင်း",
+                desc: "ဘဝခရီးလမ်းတစ်လျှောက်လုံး အတူတူ လက်တွဲလျှောက်လှမ်းဖို့ ကတိသစ္စာ ပြုခဲ့ကြသည့် အမှတ်တရနေ့ရက်လေးပါ။",
+                icon: "fa-ring"
+            },
+            {
+                title: "Pre-Wedding - အကြိုမင်္ဂလာ ဓာတ်ပုံများ",
+                desc: "ပျော်ရွှင်ကြည်နူးစရာ အခိုက်အတန့်လေးတွေကို အမှတ်တရ မှတ်တမ်းတင်ထားခြင်း ဖြစ်ပါတယ်။",
+                icon: "fa-camera-retro"
+            },
+            {
+                title: "Forever Together - ထာဝရ လက်တွဲသွားမည့် ခရီး",
+                desc: "မိဘဆွေမျိုး မိတ်သင်္ဂဟများရှေ့မှောက်တွင် မင်္ဂလာဦးဆွမ်းကျွေးနှင့် ဧည့်ခံပွဲ ကျင်းပပြုလုပ်မည် ဖြစ်ပါသည်။",
+                icon: "fa-champagne-glasses"
+            }
+        ];
+
+        function openLightbox(index) {
+            const item = galleryStories[index];
+            const content = document.getElementById('lightbox-content');
+            content.innerHTML = `
+                <div class="w-16 h-16 rounded-full bg-rose-light text-crimson flex items-center justify-center mx-auto mb-4 border border-gold/40">
+                    <i class="fa-solid ${item.icon} text-2xl"></i>
+                </div>
+                <h4 class="font-serifMm font-bold text-lg text-charcoal mb-2">${item.title}</h4>
+                <p class="text-sm text-gray-600 leading-relaxed">${item.desc}</p>
+            `;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+           7. FLOATING GOLDEN SPARKLES & ROSE PETALS ANIMATION
+           ------------------------------------------------------------------- */
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = Array.from({ length: 28 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 4 + 2,
+                speedY: Math.random() * 0.6 + 0.25,
+                speedX: (Math.random() - 0.5) * 0.4,
+                opacity: Math.random() * 0.5 + 0.2,
+                isPetal: Math.random() > 0.55,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.02
+            }));
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                    p.angle += p.spin;
+
+                    if (p.y > height + 10) {
+                        p.y = -10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width + 10) p.x = -10;
+                    if (p.x < -10) p.x = width + 10;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.globalAlpha = p.opacity;
+
+                    if (p.isPetal) {
+                        ctx.fillStyle = '#C88A8A';
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size * 1.4, p.size * 0.8, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = '#D4AF37';
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+        }
+
+        /* -------------------------------------------------------------------
+           INITIALIZE ON WINDOW LOAD
+           ------------------------------------------------------------------- */
+        window.onload = function () {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            initParticles();
+        };
+    </script>
+</body>
+</html>
