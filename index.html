@@ -385,6 +385,10 @@
                 <p class="font-serifMm text-sm sm:text-base text-gray-700 leading-loose max-w-md mx-auto mt-6">
                     တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။
                 </p>
+                <p id="guest-greeting" class="font-serifMm text-sm sm:text-base text-crimson font-semibold mt-4 hidden">
+    <span id="guest-name-display"></span> အား ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်
+</p>
+
             </div>
         </section>
 
@@ -587,7 +591,7 @@
             headerTitle: "မင်္ဂလာဦးဆွမ်းကျွေး နှင့် မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ",
             countdownISO: "2026-12-27T09:00:00",
             venueName: "ကသစ်ဝိုင် ဓမ္မရိပ်သာ",
-            venueAddress: "အမှတ် (၄၅၉)၊ ပြည်လမ်းမကြီး၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်မြို့။"
+            venueAddress: "အောင်မင်းခေါင်ကုန်းမြေ၊ရွှေမော်ဓောဘုရားမြောက်ဘက်မုခ်အနီး၊ပဲခူးမြို့။"
         };
 
         /* -------------------------------------------------------------------
@@ -898,10 +902,30 @@
            INITIALIZE ON WINDOW LOAD
            ------------------------------------------------------------------- */
         window.onload = function () {
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-            initParticles();
-        };
+    applyGuestNameFromURL();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    initParticles();
+};
+        
+        function applyGuestNameFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    const guestName = params.get('to');
+
+    if (guestName && guestName.trim() !== "") {
+        const cleanName = guestName.trim();
+        const greetingEl = document.getElementById('guest-greeting');
+        const nameEl = document.getElementById('guest-name-display');
+
+        if (greetingEl && nameEl) {
+            nameEl.textContent = cleanName;
+            greetingEl.classList.remove('hidden');
+        }
+
+        document.title = `${cleanName} အတွက် မင်္ဂလာဖိတ်စာ`;
+    }
+}
+
     </script>
 </body>
 </html>
