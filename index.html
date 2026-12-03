@@ -631,10 +631,10 @@
                 oscHarmonic.frequency.setValueAtTime(freq * 2, now);
 
                 const harmonicGain = audioCtx.createGain();
-                harmonicGain.gain.setValueAtTime(0.015, now);
+                harmonicGain.gain.setValueAtTime(0.025, now);
 
                 gainNode.gain.setValueAtTime(0.0001, now);
-                gainNode.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+                gainNode.gain.exponentialRampToValueAtTime(0.28, now + 0.06);
                 gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
 
                 osc.connect(gainNode);
